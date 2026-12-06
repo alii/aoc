@@ -4,9 +4,10 @@ import scarlet/string
 import scarlet/array
 import scarlet/map
 import scarlet/int
+import ../../../scarlet/util
 
 pub fn main() {
-	<- print_error()
+	<- util::print_error()
 
 	text <- result::map(io::read_text("./input.txt"))
 
@@ -27,8 +28,4 @@ pub fn main() {
 	|> array::take(3)
 	|> array::fold(1, fn(acc, x) acc * x.0)
 	|> println
-}
-
-fn print_error(f fn() Result(Nil, e)) Nil {
-	f() or err -> println(err)
 }

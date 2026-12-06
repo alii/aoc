@@ -1,0 +1,3 @@
+pub fn print_error(f fn() Result(Nil, e)) Nil {
+	f() or err -> println(err)
+}

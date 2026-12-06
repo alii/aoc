@@ -1,0 +1,32 @@
+import scarlet/io
+import scarlet/result
+import scarlet/string
+import scarlet/array
+import ../../../scarlet/util
+
+pub fn main() {
+	<- util::print_error()
+
+	text <- result::map(io::read_text("./input.txt"))
+
+	string::split(text, "")
+	|> array::filter_map(fn(char) match char {
+		"r" -> Ok(0)
+		"o" -> Ok(1)
+		"y" -> Ok(2)
+		"g" -> Ok(3)
+		"b" -> Ok(4)
+		"v" -> Ok(5)
+		_ -> Err(Nil)
+	})
+	|> array::fold(0, fn(walked, to) {
+		here = walked % 6
+
+		if to > here {
+			walked + to - here
+		} else {
+			walked + to - here + 6
+		}
+	})
+	|> println
+}
