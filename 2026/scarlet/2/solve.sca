@@ -2,10 +2,10 @@ import scarlet/io
 import scarlet/result
 import scarlet/string
 import scarlet/array
-import ../../../scarlet/util
+import ../../../scarlet/aoc
 
 pub fn main() {
-	<- util::print_error()
+	<- aoc::print_error()
 
 	text <- result::map(io::read_text("./input.txt"))
 
