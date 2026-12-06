@@ -2,7 +2,7 @@ import scarlet/io
 import scarlet/result
 import scarlet/string
 import scarlet/array
-import ../../../scarlet/aoc
+import ../../scarlet/aoc
 
 pub fn main() {
 	<- aoc::print_error()

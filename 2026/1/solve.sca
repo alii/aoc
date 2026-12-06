@@ -4,7 +4,7 @@ import scarlet/string
 import scarlet/array
 import scarlet/map
 import scarlet/int
-import ../../../scarlet/aoc
+import ../../scarlet/aoc
 
 pub fn main() {
 	<- aoc::print_error()
