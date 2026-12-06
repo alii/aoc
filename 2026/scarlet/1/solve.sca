@@ -1,0 +1,34 @@
+import scarlet/io
+import scarlet/result
+import scarlet/string
+import scarlet/array
+import scarlet/map
+import scarlet/int
+
+pub fn main() {
+	<- print_error()
+
+	text <- result::map(io::read_text("./input.txt"))
+
+	string::split(text, "\n")
+	|> array::filter_map(int::from_string)
+	|> array::frequencies
+	|> map::to_list
+	|> array::sort(fn(a, b) int::compare(b.1, a.1))
+	|> array::take(3)
+	|> array::fold(1, fn(acc, x) acc * x.0)
+	|> println
+
+	string::split(text, "\n")
+	|> array::filter_map(int::from_string)
+	|> array::frequencies
+	|> map::to_list
+	|> array::sort(fn(a, b) int::compare(a.1, b.1))
+	|> array::take(3)
+	|> array::fold(1, fn(acc, x) acc * x.0)
+	|> println
+}
+
+fn print_error(f fn() Result(Nil, e)) Nil {
+	f() or err -> println(err)
+}
